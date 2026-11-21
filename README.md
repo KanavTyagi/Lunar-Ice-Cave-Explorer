@@ -1,6 +1,6 @@
 # 🌙 Lunar Ice Cave Explorer (LICE)
 
-A two-part C project from Dalhousie's Systems Analysis & Design course (Fall 2024). It simulates a rover searching multi-layer lunar ice caves for water.
+A two-part C project (built as a two-person team) from Dalhousie's Systems Analysis & Design course (Fall 2024). It simulates a rover searching multi-layer lunar ice caves for water.
 
 1. **Task 6, Map Builder:** an interactive terminal editor for drawing cave maps cell by cell, across multiple layers, and saving them to a binary file.
 2. **Task 7, LICER Explorer:** loads a saved map and lets an autonomous rover (the **LICER**) search for ice. It manages battery, radiation and its payload along the way.
@@ -12,6 +12,22 @@ Everything is drawn in the console with **VT100 escape sequences**, including cu
  (draw caves, set cell      (binary file of       (load map, search
   properties, link layers)   fixed-size records)   for ice autonomously)
 ```
+
+---
+
+## 📋 Project Brief
+
+The course framed this as a fictional **Canadian Space Agency** mission. Its requirements document asked a **two-person team** to write the control software (*LICES*) for a rover (*LICER*) that maps lunar south-pole caves and searches them for ice. The key rules were:
+
+- **Caves** are divided into 10 m cells, each with an elevation, a **friction** factor (1–9, where 5 is ideal), a **radiation** level (Bq) and a floor type: **R**ock, **P**owder or ice (**W**). Caves can branch, loop, and have no ice at all.
+- **Battery:** 150 kWh. Each cell costs a base 0.05 kWh. Powder adds 0.25 kWh, and friction adds `|friction − 5| / 5` kWh.
+- **Radiation:** every becquerel absorbed drains 0.25 kWh, and the rover dies above **100 Bq** cumulative exposure.
+- **Ritterbarium**, a fictional mineral, **recharges** the battery by 0.5, 2.5 or 5.0 kWh depending on its grade.
+- **Bridge:** the rover can span one cell it can't enter. It first senses the cells beyond with its **Canadarm Jr.** arm, which costs 0.25 kWh, and opening the bridge costs 1 kWh.
+- **Payloads:** two slots, for a **spare battery**, a second bridge or a decontamination unit.
+- **Deliverable:** find a route to the ice, or report that none exists. Show a live bird's-eye view of the explored cave, record maps to a file, and test with your own maps, since no real maps exist.
+
+The full brief also covers slopes and elevation costs, rescuing one rover with another, and decontamination. This implementation focuses on the map file, the rules about energy, radiation, ritterbarium, the bridge and the spare battery, and the ice search. It doesn't model elevation, rover rescue or decontamination.
 
 ---
 
